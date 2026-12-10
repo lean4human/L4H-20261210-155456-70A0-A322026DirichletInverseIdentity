@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every positive integer $n$, the A322026 term at index $n$ equals the A323884 term at index $25n$.\n$$\na(n)=a(25n)+b(25n).\n$$",
+      "id": "positive-index-identity",
+      "lean_fragment": "/-- The OEIS identity at every positive index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    A322026.a n = A322026.a (25 * n) + A322026.b (25 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $m$, let $v_2(m)$ and $v_3(m)$ denote its $2$-adic and $3$-adic valuations, and put $c(m)=2^{v_2(m)}3^{v_3(m)}$, the largest $3$-smooth divisor of $m$ (A065331).",
+      "id": "smooth-part",
+      "lean_fragment": "private def A322026.aValue (n : ℕ) : ℤ :=\n  if n = 0 then 0 else\n    A322026.latticeCount (2 ^ n.factorization 2 * 3 ^ n.factorization 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formula $a(m)=\\mathrm{A071521}(c(m))$ for A322026 counts the $3$-smooth numbers up to $c(m)$.\n$$\na(m)=\\#\\{(i,j)\\in\\mathbb{Z}_{\\ge 0}^2 : 2^i3^j\\le c(m)\\}.\n$$",
+      "id": "rank-count",
+      "lean_fragment": "/-- Count pairs of exponents whose corresponding 3-smooth number is at most the bound. -/\nprivate def A322026.latticeCount (bound : ℕ) : ℤ :=\n  ((Finset.filter (fun ij : ℕ × ℕ => 2 ^ ij.1 * 3 ^ ij.2 ≤ bound)\n    (Finset.Icc 0 bound ×ˢ Finset.Icc 0 bound)).card : ℤ)\n\nprivate def A322026.aValue (n : ℕ) : ℤ :=\n  if n = 0 then 0 else\n    A322026.latticeCount (2 ^ n.factorization 2 * 3 ^ n.factorization 3)\n\n/-- The A071521 count at the A065331 divisor of a positive index. -/\ndef A322026.a : ArithmeticFunction ℤ :=\n  { toFun := A322026.aValue\n    map_zero' := by simp [A322026.aValue] }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b$ be the integer-valued Dirichlet inverse of $a$. Since $a(1)=1$, this is the unique arithmetic function satisfying",
+      "id": "unit-head",
+      "lean_fragment": "private theorem A322026.a_one : A322026.a 1 = 1 := by\n  change A322026.aValue 1 = 1\n  have hCount : A322026.latticeCount 1 = 1 := by decide\n  norm_num [A322026.aValue, hCount]\n\nprivate noncomputable def A322026.aInv : Invertible (A322026.a 1) :=\n  A322026.a_one ▸ invertibleOne",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b$ be the integer-valued Dirichlet inverse of $a$. Since $a(1)=1$, this is the unique arithmetic function satisfying\n$$\n\\sum_{d\\mid m}a(d)b(m/d)=\n\\begin{cases}\n1 & \\text{if }m=1,\\\\\n0 & \\text{if }m>1.\n\\end{cases}\n$$\nThe sum ranges over positive divisors.",
+      "id": "dirichlet-inverse",
+      "lean_fragment": "private noncomputable def A322026.aInv : Invertible (A322026.a 1) :=\n  A322026.a_one ▸ invertibleOne\n\n/-- The integer Dirichlet inverse of A322026. -/\nnoncomputable def A322026.b : ArithmeticFunction ℤ :=\n  ArithmeticFunction.dirichletInverse A322026.a A322026.aInv",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A323884 is the pointwise sum $a+b$.",
+      "id": "a323884-pointwise-sum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    A322026.a n = A322026.a (25 * n) + A322026.b (25 * n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-288069c8cada4ed85eac1d90de4fbe6db8581a61",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the conjecture at every positive index using the published rank formula and Mathlib’s integer Dirichlet inverse. The proposed proof applies the fixed Trureturing declaration to this target.",
+      "credit": "Antti Karttunen authored the OEIS entry and reported the conjecture on 8 September 2024, attributing it to Sequence Machine. The same note credits Sequence Machine and LODA miner with the rank formula. Trureturing later proved the identity.",
+      "motivation": "The conjecture says that the A322026 rank sequence can be recovered by taking every twenty-fifth term in its pointwise sum with its Dirichlet inverse.",
+      "statement": "Prove that for every positive integer $n$, the A322026 term at index $n$ equals the A323884 term at index $25n$.\n$$\na(n)=a(25n)+b(25n).\n$$",
+      "title": "Sequence Machine’s Dirichlet inverse conjecture for OEIS A322026"
+    },
+    "zh": {
+      "contribution": "Lean 目标用条目给出的秩公式和 Mathlib 中的整数值狄利克雷逆，表述所有正整数下标处的恒等式。拟提交的证明调用 Trureturing 的固定声明来证明该目标。",
+      "credit": "Antti Karttunen 撰写了 OEIS 条目，并于 2024 年 9 月 8 日将猜想记在 Sequence Machine 名下。同一则增录把秩公式归功于 Sequence Machine 和 LODA miner。Trureturing 随后证明了该恒等式。",
+      "motivation": "猜想把 A322026 的每一项对应到数列与其狄利克雷逆的逐项和中下标为原下标二十五倍的一项。",
+      "statement": "证明对每个正整数 $n$，A322026 的第 $n$ 项等于 A323884 的第 $25n$ 项。\n$$\na(n)=a(25n)+b(25n).\n$$",
+      "title": "Sequence Machine 关于 OEIS A322026 的狄利克雷逆猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155456-70A0-A322026DirichletInverseIdentity",
+  "review_scope": {
+    "boundary_cases": "The domain includes index one, where the only exponent pair under the bound one is (0, 0). Both arithmetic functions have the arithmetic-function zero value at index zero, which lies outside the target domain.",
+    "correspondence": {
+      "conclusion": "At each positive n the rank at n equals the rank at 25 times n plus the value of the inverse at that same shifted index.",
+      "correspondence": "The exponent count and valuations define A322026.a. The integer Dirichlet inverse defines A322026.b. The body of wishpool_target_prop states the displayed equality at all natural numbers at least one.",
+      "definitions": "FORMULA line 267 gives A071521 applied to A065331. The link titles identify the inclusive smooth-number count and largest 3-smooth divisor. The A323883 and A323884 links specify the Dirichlet inverse and its pointwise sum with A322026.",
+      "hypotheses": "The source covers positive indices. The two arithmetic functions are fixed by the published rank formula and its Dirichlet inverse. The rank at one is one, so it is a unit over the integers.",
+      "reviewer": "site-review-qDSD3CtwrjAYFoasffcPra9uei3l2P8CZd_qmTd5wEI",
+      "scope": "The target covers the sole conjectural formula in this edition. The comments and nearby formulas provide background and definitions. Trureturing’s result proves the full equality and serves as a later formal reference.",
+      "source_statement": "OEIS A322026 revision 41, FORMULA at line 269, states the equality with A323884 at twenty-five times the index and marks it as a Sequence Machine conjecture. OFFSET at line 184 starts the sequence at one."
+    },
+    "dependencies": "The target imports Mathlib for natural-number factorization, finite products and filtering, integer arithmetic functions, and their Dirichlet inverse. The proof submission separately imports the pinned Trureturing theorem.",
+    "domains": "Indices n and m range over the positive integers. Lean uses natural numbers and imposes the bound 1 ≤ n on the target. Both arithmetic functions take values in the integers.",
+    "nonvacuity": "The hypotheses admit index one and every larger natural number. The rank is constructed explicitly, and its value at one supplies a witness for the existence of its Dirichlet inverse.",
+    "preparer": "site-publication-288069c8cada4ed85eac1d90de4fbe6db8581a61",
+    "reviewer": "site-review-qDSD3CtwrjAYFoasffcPra9uei3l2P8CZd_qmTd5wEI",
+    "source_sha256": "e048599b63da9f37359748534668a95ba4c4f961030c37ab51c1f8c53515ba21",
+    "target_digest": "4fab19a23837aea76537a2b0ae64d6d9f5e236639d32c8ad0f779cb8e18bf72c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sequence Machine"
+    ],
+    "locator": "A322026, revision 41, FORMULA (%F), last formula of Antti Karttunen’s 8 September 2024 contribution, marked “Conjectured by Sequence Machine”. OFFSET (%O) starts at 1.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen authored the OEIS entry and reported the conjecture on 8 September 2024, crediting Sequence Machine. The same note credits Sequence Machine and LODA miner with the A071521/A065331 formula used to define the sequence. Trureturing’s theorem result proves the identity for the resulting arithmetic function and its integer Dirichlet inverse at every positive index.",
+    "revision": "288069c8cada4ed85eac1d90de4fbe6db8581a61",
+    "sha256": "e048599b63da9f37359748534668a95ba4c4f961030c37ab51c1f8c53515ba21"
+  },
+  "source_digest": "e048599b63da9f37359748534668a95ba4c4f961030c37ab51c1f8c53515ba21",
+  "sources": {
+    "README.md": {
+      "sha256": "e048599b63da9f37359748534668a95ba4c4f961030c37ab51c1f8c53515ba21"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Count pairs of exponents whose corresponding 3-smooth number is at most the bound. -/\nprivate def A322026.latticeCount (bound : ℕ) : ℤ :=\n  ((Finset.filter (fun ij : ℕ × ℕ => 2 ^ ij.1 * 3 ^ ij.2 ≤ bound)\n    (Finset.Icc 0 bound ×ˢ Finset.Icc 0 bound)).card : ℤ)\n\nprivate def A322026.aValue (n : ℕ) : ℤ :=\n  if n = 0 then 0 else\n    A322026.latticeCount (2 ^ n.factorization 2 * 3 ^ n.factorization 3)\n\n/-- The A071521 count at the A065331 divisor of a positive index. -/\ndef A322026.a : ArithmeticFunction ℤ :=\n  { toFun := A322026.aValue\n    map_zero' := by simp [A322026.aValue] }\n\nprivate theorem A322026.a_one : A322026.a 1 = 1 := by\n  change A322026.aValue 1 = 1\n  have hCount : A322026.latticeCount 1 = 1 := by decide\n  norm_num [A322026.aValue, hCount]\n\nprivate noncomputable def A322026.aInv : Invertible (A322026.a 1) :=\n  A322026.a_one ▸ invertibleOne\n\n/-- The integer Dirichlet inverse of A322026. -/\nnoncomputable def A322026.b : ArithmeticFunction ℤ :=\n  ArithmeticFunction.dirichletInverse A322026.a A322026.aInv\n\n/-- The OEIS identity at every positive index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    A322026.a n = A322026.a (25 * n) + A322026.b (25 * n)\n",
+    "state": "preparing",
+    "target_digest": "4fab19a23837aea76537a2b0ae64d6d9f5e236639d32c8ad0f779cb8e18bf72c"
+  },
+  "target_id": "proposition"
+}

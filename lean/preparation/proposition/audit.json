@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one is included and requires the equality at shifted index twenty-five. Index zero is a value of the Lean carrier outside the submitted proposition.",
+      "clause": "positive-index-identity",
+      "conclusion": "The main target is the equality a(n) = a(25n) + b(25n), with the same factor of twenty-five on both right-hand terms.",
+      "definitions": "The left operand is A322026.a at n. The right operands are the same rank and its integer inverse, each evaluated at 25 * n.",
+      "dependencies": "The identity calls the preceding definitions of A322026.a and A322026.b, whose ranges are both the integers.",
+      "hypotheses": "Positivity is the only restriction on n. The rank and inverse are the fixed functions defined above the proposition.",
+      "nonvacuity": "Every natural n of the form k + 1 satisfies the positivity hypothesis, so the equality is required on the entire unbounded OEIS domain.",
+      "quantifiers": "The OEIS offset is one, and the manuscript says every positive integer. The target uses a universal natural-number binder followed by the bound 1 ≤ n.",
+      "scope_and_credit": "This is the sole conjectural formula in the frozen OEIS entry. Karttunen reported it on 8 September 2024 and credited Sequence Machine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 both valuations are zero and the smooth part is one. At index zero aValue uses its dedicated arithmetic-function branch.",
+      "clause": "smooth-part",
+      "conclusion": "The lattice-count bound in aValue is exactly the nonzero 3-smooth divisor identified as A065331 in the published formula.",
+      "definitions": "Natural factorization at 2 and 3 gives their respective adic valuations, and the product of the resulting prime powers is the largest 3-smooth divisor.",
+      "dependencies": "The nonzero branch uses Mathlib’s natural-number factorization exponents and natural exponentiation and multiplication.",
+      "hypotheses": "Positivity ensures a well-defined finite factorization and valuations. A 3-smooth divisor can contain only the primes 2 and 3.",
+      "nonvacuity": "The factorization formula supplies a well-defined positive smooth part for every m in the stated domain, including integers relatively prime to six.",
+      "quantifiers": "The manuscript defines the smooth part for each positive integer m. The nonzero branch of aValue uses the corresponding Lean natural number n.",
+      "scope_and_credit": "A065331 is identified as the largest 3-smooth divisor in the source’s link at FORMULA line 267 and computed by the displayed program at line 324.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusive inequalities retain a smooth number equal to the bound. At bound one the only pair is (0, 0), representing the smooth number one.",
+      "clause": "rank-count",
+      "conclusion": "The filtered Cartesian product has cardinality A071521(C), which is cast to an integer as the rank at the given index.",
+      "definitions": "Unique prime factorization identifies each 3-smooth number with exactly one exponent pair. The filter retains pairs whose prime-power product is at most the bound.",
+      "dependencies": "The definition uses the finite intervals, their Cartesian product, filtering by the stated inequality, and cardinality coerced to an integer.",
+      "hypotheses": "The bound C is positive, and any retained exponents i and j satisfy i + 1 ≤ 2^i ≤ C and j + 1 ≤ 3^j ≤ C. The product of intervals thus covers every eligible pair.",
+      "nonvacuity": "The pair (0, 0) belongs to the finite set for every positive bound, so the definition yields at least one there.",
+      "quantifiers": "The set counts all pairs of nonnegative integer exponents at each bound supplied by a positive index. Lean represents each exponent by a natural number.",
+      "scope_and_credit": "The 8 September 2024 OEIS note credits Sequence Machine and LODA miner with the A071521/A065331 formula. This clause formalizes that expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is the first source index and is the only positive index where the Dirichlet convolution unit has value one.",
+      "clause": "unit-head",
+      "conclusion": "The integer rank at one is one, so it has a unit witness for Mathlib’s Dirichlet inverse construction.",
+      "definitions": "The a_one lemma expresses the integer value of the rank at index one. The aInv definition transfers invertibility from the integer one to that value.",
+      "dependencies": "The lemma reduces the rank to aValue at one and checks the one-bound lattice count before constructing the invertibility witness.",
+      "hypotheses": "The factorization of one makes both prime valuations zero. The count at bound one is the cardinality of the singleton exponent pair.",
+      "nonvacuity": "The file constructs the witness from invertibleOne after proving the literal equality a(1) = 1, so the inverse is available for the actual rank.",
+      "quantifiers": "This clause evaluates the one fixed arithmetic function at the single positive index one for use in the subsequent inverse definition.",
+      "scope_and_credit": "The unit value follows from the OEIS rank formula at its initial index. The frozen target establishes it as a definitional prerequisite for using the integer inverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the divisor sum has one term and the inverse value at one is one. For m > 1 the right-hand side is zero.",
+      "clause": "dirichlet-inverse",
+      "conclusion": "The convolution is one at m = 1 and zero at each m > 1. This characterizes the inverse uniquely and gives the function A322026.b.",
+      "definitions": "ArithmeticFunction.dirichletInverse constructs an integer-valued arithmetic function whose Dirichlet convolution with the rank is the unit.",
+      "dependencies": "The noncomputable definition calls Mathlib’s ArithmeticFunction.dirichletInverse with the explicit invertibility witness for A322026.a 1.",
+      "hypotheses": "The definition uses the unit witness for the rank at one, and the convolution sum uses positive m and positive divisors of m.",
+      "nonvacuity": "Mathlib’s construction supplies the inverse using the established unit value. The positive-divisor sum is finite for every positive m.",
+      "quantifiers": "The inverse is fixed for every positive m by the convolution identity, which sums over all its positive divisors d.",
+      "scope_and_credit": "The OEIS cross-reference identifies A323883 as the Dirichlet inverse of A322026. The manuscript states that same integer inverse by positive-divisor convolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the two terms in the sum are both at index twenty-five. Each positive n keeps both evaluations within the OEIS indexing convention.",
+      "clause": "a323884-pointwise-sum",
+      "conclusion": "The expression on the right is the integer sum A322026.a (25 * n) + A322026.b (25 * n), which represents A323884 at 25n.",
+      "definitions": "A323884 adds the A322026 value and the value of its Dirichlet inverse at a common index. Lean expands the sum directly into those two terms.",
+      "dependencies": "The expanded expression depends on the previously defined rank, its integer Dirichlet inverse, and ordinary integer addition.",
+      "hypotheses": "The two functions are integer-valued, and 25 times n is positive whenever the original OEIS index n is positive.",
+      "nonvacuity": "The rank and its inverse have values at every positive argument, so their pointwise sum at 25 times n is defined on the full target domain.",
+      "quantifiers": "The sum is defined pointwise at each positive index. In the conjecture it is evaluated at the positive index 25 times n.",
+      "scope_and_credit": "The A323884 hyperlink title attached to the Sequence Machine formula describes this pointwise sum. The Lean proposition expands that source-defined sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0d378311d598eb99bfa5b91cbb64a4c2b00bf860ca8d450f31049b25cc2ca278",
+  "repository": "lean4human/L4H-20261210-155456-70A0-A322026DirichletInverseIdentity",
+  "reviewer_operation": "site-review-qDSD3CtwrjAYFoasffcPra9uei3l2P8CZd_qmTd5wEI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full frozen OEIS A322026 entry, including its offset, valuation descriptions, FORMULA, program and cross-references. The FORMULA section marks exactly one identity as a conjecture. The six anchored clauses cover its positive universal domain, smooth part, inclusive rank, unit value at one, Dirichlet inverse, and the pointwise sum evaluated at twenty-five times the index. The formal target accounts for the complete conjectural equality and imposes only positivity on the index.",
+  "source_digest": "e048599b63da9f37359748534668a95ba4c4f961030c37ab51c1f8c53515ba21",
+  "target_id": "proposition"
+}
