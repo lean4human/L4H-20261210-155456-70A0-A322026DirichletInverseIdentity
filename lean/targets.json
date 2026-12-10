@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155456-70A0-A322026DirichletInverseIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$, the A322026 term at index $n$ equals the A323884 term at index $25n$.\n$$\na(n)=a(25n)+b(25n).\n$$",
+          "title": "Sequence Machine’s Dirichlet inverse conjecture for OEIS A322026",
+          "value": "The identity recovers every term of A322026 from a fixed subsequence of the sum with its Dirichlet inverse."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，A322026 的第 $n$ 项等于 A323884 的第 $25n$ 项。\n$$\na(n)=a(25n)+b(25n).\n$$",
+          "title": "Sequence Machine 关于 OEIS A322026 的狄利克雷逆猜想",
+          "value": "该恒等式用数列与其狄利克雷逆的逐项和在固定倍数下标处的取值恢复 A322026 的每一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sequence Machine"
+        ],
+        "locator": "A322026, revision 41, FORMULA (%F), last formula of Antti Karttunen’s 8 September 2024 contribution, marked “Conjectured by Sequence Machine”. OFFSET (%O) starts at 1.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen authored the OEIS entry and reported the conjecture on 8 September 2024, crediting Sequence Machine. The same note credits Sequence Machine and LODA miner with the A071521/A065331 formula used to define the sequence. Trureturing’s theorem result proves the identity for the resulting arithmetic function and its integer Dirichlet inverse at every positive index.",
+        "revision": "288069c8cada4ed85eac1d90de4fbe6db8581a61",
+        "sha256": "e048599b63da9f37359748534668a95ba4c4f961030c37ab51c1f8c53515ba21"
+      },
+      "state": "preparing",
+      "target_digest": "4fab19a23837aea76537a2b0ae64d6d9f5e236639d32c8ad0f779cb8e18bf72c"
+    }
+  }
 }
