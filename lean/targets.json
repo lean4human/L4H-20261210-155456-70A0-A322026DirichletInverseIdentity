@@ -24,6 +24,30 @@
           "value": "该恒等式用数列与其狄利克雷逆的逐项和在固定倍数下标处的取值恢复 A322026 的每一项。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes index one, where the only exponent pair under the bound one is (0, 0). Both arithmetic functions have the arithmetic-function zero value at index zero, which lies outside the target domain.",
+        "correspondence": {
+          "conclusion": "At each positive n the rank at n equals the rank at 25 times n plus the value of the inverse at that same shifted index.",
+          "correspondence": "The exponent count and valuations define A322026.a. The integer Dirichlet inverse defines A322026.b. The body of wishpool_target_prop states the displayed equality at all natural numbers at least one.",
+          "definitions": "FORMULA line 267 gives A071521 applied to A065331. The link titles identify the inclusive smooth-number count and largest 3-smooth divisor. The A323883 and A323884 links specify the Dirichlet inverse and its pointwise sum with A322026.",
+          "hypotheses": "The source covers positive indices. The two arithmetic functions are fixed by the published rank formula and its Dirichlet inverse. The rank at one is one, so it is a unit over the integers.",
+          "reviewer": "site-review-qDSD3CtwrjAYFoasffcPra9uei3l2P8CZd_qmTd5wEI",
+          "scope": "The target covers the sole conjectural formula in this edition. The comments and nearby formulas provide background and definitions. Trureturing’s result proves the full equality and serves as a later formal reference.",
+          "source_statement": "OEIS A322026 revision 41, FORMULA at line 269, states the equality with A323884 at twenty-five times the index and marks it as a Sequence Machine conjecture. OFFSET at line 184 starts the sequence at one."
+        },
+        "dependencies": "The target imports Mathlib for natural-number factorization, finite products and filtering, integer arithmetic functions, and their Dirichlet inverse. The proof submission separately imports the pinned Trureturing theorem.",
+        "domains": "Indices n and m range over the positive integers. Lean uses natural numbers and imposes the bound 1 ≤ n on the target. Both arithmetic functions take values in the integers.",
+        "evidence": {
+          "audit_sha256": "580f4c03ce1abfe105e8543cca237111b992af8153d62dbf9f77499187eb14f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0d378311d598eb99bfa5b91cbb64a4c2b00bf860ca8d450f31049b25cc2ca278"
+        },
+        "nonvacuity": "The hypotheses admit index one and every larger natural number. The rank is constructed explicitly, and its value at one supplies a witness for the existence of its Dirichlet inverse.",
+        "preparer": "site-publication-288069c8cada4ed85eac1d90de4fbe6db8581a61",
+        "reviewer": "site-review-qDSD3CtwrjAYFoasffcPra9uei3l2P8CZd_qmTd5wEI",
+        "source_sha256": "e048599b63da9f37359748534668a95ba4c4f961030c37ab51c1f8c53515ba21",
+        "target_digest": "4fab19a23837aea76537a2b0ae64d6d9f5e236639d32c8ad0f779cb8e18bf72c"
+      },
       "source": {
         "authors": [
           "Sequence Machine"
@@ -34,7 +58,7 @@
         "revision": "288069c8cada4ed85eac1d90de4fbe6db8581a61",
         "sha256": "e048599b63da9f37359748534668a95ba4c4f961030c37ab51c1f8c53515ba21"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fab19a23837aea76537a2b0ae64d6d9f5e236639d32c8ad0f779cb8e18bf72c"
     }
   }
